@@ -132,13 +132,13 @@ export default async function BlogSinglePage({ params }: Props) {
           </header>
 
           {/* Hero Artwork */}
-          <div className="relative w-full aspect-[16/10] bg-[#111111] border border-white/[0.1] overflow-hidden mb-12">
+          <div className="relative w-full aspect-video bg-[#0B0B0B] border border-white/[0.1] overflow-hidden mb-12">
             <Image
               src={post.heroImage || post.image}
               alt={post.title}
               fill
               priority
-              quality={82}
+              quality={85}
               sizes="(max-width: 1040px) 100vw, 1040px"
               className="object-cover"
             />

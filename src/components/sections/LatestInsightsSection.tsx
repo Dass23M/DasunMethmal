@@ -43,16 +43,16 @@ export default function LatestInsightsSection({
               href={`/blog/${post.slug}`}
               className="group bg-[#111111] border border-white/[0.1] hover:border-[#9CFF00] transition-colors flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#181818]">
+              <div className="relative aspect-video w-full overflow-hidden bg-[#0B0B0B]">
                 <Image
                   src={post.image}
                   alt={post.title}
                   fill
-                  quality={80}
+                  quality={85}
                   sizes="(max-width: 640px) 360px, (max-width: 1024px) 46vw, 31vw"
-                  className="object-cover grayscale-[25%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                  className="object-cover brightness-95 group-hover:brightness-110 group-hover:scale-105 transition-all duration-500"
                 />
-                <span className="absolute top-3 left-3 bg-[#E5E5E5] text-black font-mono text-[10px] font-bold tracking-[0.14em] uppercase px-2.5 py-0.5">
+                <span className="absolute top-3 left-3 bg-[#080808]/85 border border-white/15 backdrop-blur-sm text-[#9CFF00] font-mono text-[10px] font-semibold tracking-[0.14em] uppercase px-2.5 py-1">
                   {post.categoryLabel}
                 </span>
               </div>

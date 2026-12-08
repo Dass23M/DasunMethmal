@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { createSupabaseAdminClient } from '@/lib/supabase/server';
 
 /**
  * Hardened Server-Side Contact API Route
@@ -263,6 +264,8 @@ export async function POST(request: Request) {
       cleanEnv(process.env.SMTP_USER) ||
       DEFAULT_RECEIVER_EMAIL;
 
+    let emailDelivered = false;
+
     // 6. Primary Provider: Resend REST API (100% Server-Side)
     const resendKey = cleanEnv(process.env.RESEND_API_KEY);
     if (!isPlaceholder(resendKey)) {
@@ -286,11 +289,11 @@ export async function POST(request: Request) {
         });
 
         if (res.ok) {
-          return NextResponse.json({ ok: true, message: 'Message sent successfully!' });
+          emailDelivered = true;
+        } else {
+          const errData = (await res.json().catch(() => ({}))) as { message?: string };
+          console.error(`Resend API error (${res.status}): ${errData.message || 'Delivery rejected'}`);
         }
-
-        const errData = (await res.json().catch(() => ({}))) as { message?: string };
-        console.error(`Resend API error (${res.status}): ${errData.message || 'Delivery rejected'}`);
       } catch (err) {
         console.error(
           'Resend network error:',
@@ -300,39 +303,65 @@ export async function POST(request: Request) {
     }
 
     // 7. Optional Fallback: Gmail / SMTP (Nodemailer with file & URL access disabled)
-    const smtpUser = cleanEnv(process.env.SMTP_USER || process.env.GMAIL_USER);
-    const smtpPass = cleanEnv(process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD);
-    if (smtpUser && smtpPass && !isPlaceholder(smtpPass)) {
-      try {
-        const smtpPort = Number(process.env.SMTP_PORT) || 465;
-        const transporter = nodemailer.createTransport({
-          host: cleanEnv(process.env.SMTP_HOST) || 'smtp.gmail.com',
-          port: smtpPort,
-          secure: smtpPort === 465,
-          auth: {
-            user: smtpUser,
-            pass: smtpPass,
-          },
-        });
+    if (!emailDelivered) {
+      const smtpUser = cleanEnv(process.env.SMTP_USER || process.env.GMAIL_USER);
+      const smtpPass = cleanEnv(process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD);
+      if (smtpUser && smtpPass && !isPlaceholder(smtpPass)) {
+        try {
+          const smtpPort = Number(process.env.SMTP_PORT) || 465;
+          const transporter = nodemailer.createTransport({
+            host: cleanEnv(process.env.SMTP_HOST) || 'smtp.gmail.com',
+            port: smtpPort,
+            secure: smtpPort === 465,
+            auth: {
+              user: smtpUser,
+              pass: smtpPass,
+            },
+          });
 
-        await transporter.sendMail({
-          from: `"Portfolio Contact" <${smtpUser}>`,
-          replyTo: rawEmail,
-          to: recipientEmail,
-          subject: emailSubject,
-          disableFileAccess: true,
-          disableUrlAccess: true,
-          text: textBody,
-          html: htmlBody,
-        });
+          await transporter.sendMail({
+            from: `"Portfolio Contact" <${smtpUser}>`,
+            replyTo: rawEmail,
+            to: recipientEmail,
+            subject: emailSubject,
+            disableFileAccess: true,
+            disableUrlAccess: true,
+            text: textBody,
+            html: htmlBody,
+          });
 
-        return NextResponse.json({ ok: true, message: 'Message sent successfully!' });
-      } catch (err) {
-        console.error('SMTP delivery failed:', err instanceof Error ? err.message : 'Unknown error');
+          emailDelivered = true;
+        } catch (err) {
+          console.error('SMTP delivery failed:', err instanceof Error ? err.message : 'Unknown error');
+        }
       }
     }
 
-    // 8. Honest error response if no email provider delivered
+    // 8. Persist inquiry into Supabase Admin Inbox (non-blocking if Supabase is not configured)
+    let savedToInbox = false;
+    try {
+      const db = createSupabaseAdminClient();
+      if (db) {
+        const { error: dbErr } = await db.from('contact_messages').insert({
+          name: rawName,
+          email: rawEmail,
+          subject: emailSubject,
+          message: rawMessage,
+          status: 'unread',
+          ip_address: clientIp,
+          email_delivered: emailDelivered,
+        });
+        if (!dbErr) savedToInbox = true;
+      }
+    } catch {
+      // Do not fail email delivery if DB insert is unavailable
+    }
+
+    if (emailDelivered || savedToInbox) {
+      return NextResponse.json({ ok: true, message: 'Message sent successfully!' });
+    }
+
+    // 9. Honest error response if neither email nor inbox storage succeeded
     return NextResponse.json(
       {
         ok: false,

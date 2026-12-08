@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { portfolioSingles } from '@/data/portfolio';
+import { getPublicProjectSingles } from '@/lib/cms/queries';
 import PortfolioSliderClient from './PortfolioSliderClient';
 import BackButtonClient from './BackButtonClient';
 
@@ -15,7 +16,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const project = portfolioSingles.find((p) => p.id === params.id);
+  const projects = await getPublicProjectSingles();
+  const project = projects.find((p) => p.id === params.id);
   const title = project ? `${project.title} — Case Study` : 'Case Study';
   const description = project
     ? project.subtitle || project.description1
@@ -32,13 +34,14 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export default function PortfolioSinglePage({ params }: Props) {
-  const project = portfolioSingles.find((p) => p.id === params.id);
+export default async function PortfolioSinglePage({ params }: Props) {
+  const projects = await getPublicProjectSingles();
+  const project = projects.find((p) => p.id === params.id);
   if (!project) notFound();
 
-  const currentIndex = portfolioSingles.findIndex((p) => p.id === params.id);
-  const prevProject = portfolioSingles[(currentIndex - 1 + portfolioSingles.length) % portfolioSingles.length];
-  const nextProject = portfolioSingles[(currentIndex + 1) % portfolioSingles.length];
+  const currentIndex = projects.findIndex((p) => p.id === params.id);
+  const prevProject = projects[(currentIndex - 1 + projects.length) % projects.length];
+  const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
     <>

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { blogPosts } from '@/data/blog';
+import { getPublicBlogPosts } from '@/lib/cms/queries';
 
 interface Props {
   params: { slug: string };
@@ -14,7 +15,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const post = blogPosts.find((p) => p.slug === params.slug);
+  const posts = await getPublicBlogPosts();
+  const post = posts.find((p) => p.slug === params.slug);
   const title = post ? `${post.title} — Blog` : 'Blog';
   const description = post ? post.description : 'Editorial design & engineering note by Dasun Methmal.';
   const canonicalUrl = `https://www.dasunmethmal.com/blog/${params.slug}`;
@@ -29,12 +31,19 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export default function BlogSinglePage({ params }: Props) {
-  const postIndex = blogPosts.findIndex((p) => p.slug === params.slug);
+export default async function BlogSinglePage({ params }: Props) {
+  const posts = await getPublicBlogPosts();
+  const postIndex = posts.findIndex((p) => p.slug === params.slug);
   if (postIndex === -1) notFound();
-  const post = blogPosts[postIndex];
-  const prevPost = postIndex > 0 ? blogPosts[postIndex - 1] : null;
-  const nextPost = postIndex < blogPosts.length - 1 ? blogPosts[postIndex + 1] : null;
+  const post = posts[postIndex];
+  const prevPost = postIndex > 0 ? posts[postIndex - 1] : null;
+  const nextPost = postIndex < posts.length - 1 ? posts[postIndex + 1] : null;
+  const bodyParagraphs = post.content
+    ? post.content
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+    : [];
 
   return (
     <>
@@ -85,12 +94,18 @@ export default function BlogSinglePage({ params }: Props) {
             <h2 className="font-display text-2xl sm:text-3xl text-white font-medium pt-2">
               Design Direction &amp; Visual Hierarchy
             </h2>
-            <p>
-              Strong digital visuals start with deliberate restraint: clear focal hierarchy, disciplined grid alignment, and high-contrast typography that commands attention without visual clutter.
-            </p>
-            <p>
-              For {post.title.toLowerCase()}, every composition element was structured to guide the eye immediately from headline to core message while maintaining sharp legibility across desktop and mobile feeds.
-            </p>
+            {bodyParagraphs.length > 0 ? (
+              bodyParagraphs.map((para, i) => <p key={i}>{para}</p>)
+            ) : (
+              <>
+                <p>
+                  Strong digital visuals start with deliberate restraint: clear focal hierarchy, disciplined grid alignment, and high-contrast typography that commands attention without visual clutter.
+                </p>
+                <p>
+                  For {post.title.toLowerCase()}, every composition element was structured to guide the eye immediately from headline to core message while maintaining sharp legibility across desktop and mobile feeds.
+                </p>
+              </>
+            )}
 
             {/* Tools Used */}
             <div className="pt-8 border-t border-dashed border-white/[0.15]">

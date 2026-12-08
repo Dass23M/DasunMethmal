@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { blogPosts } from '@/data/blog';
+import { getPublicBlogPosts } from '@/lib/cms/queries';
 
 export const metadata: Metadata = {
   title: 'Blog',
@@ -11,7 +11,9 @@ export const metadata: Metadata = {
     'Design notes, visual direction studies, and engineering journal by Dasun Methmal.',
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getPublicBlogPosts();
+
   return (
     <>
       <Navbar />
@@ -29,7 +31,7 @@ export default function BlogPage() {
 
         <section className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-24">
           <div className="border-t border-dashed border-white/[0.15] pt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogPosts.map((post, idx) => (
+            {posts.map((post, idx) => (
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}

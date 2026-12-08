@@ -8,6 +8,9 @@ import Magnetic from '@/components/ui/Magnetic';
 
 interface AboutProps {
   showMoreLink?: boolean;
+  availableForProjects?: boolean;
+  availabilityLabel?: string;
+  tagline?: string;
 }
 
 const LEAD_PART_1 = [
@@ -36,7 +39,12 @@ const LEAD_PART_2 = [
   'businesses.',
 ];
 
-export default function About({ showMoreLink = true }: AboutProps) {
+export default function About({
+  showMoreLink = true,
+  availableForProjects = true,
+  availabilityLabel = 'OPEN FOR NEW PROJECTS',
+  tagline = "LET'S CREATE SOMETHING REMARKABLE TOGETHER.",
+}: AboutProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -230,14 +238,20 @@ export default function About({ showMoreLink = true }: AboutProps) {
             <div className="space-y-1.5 font-mono text-[11px] tracking-[0.14em] uppercase">
               <div className="flex items-center gap-2.5 text-white">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#9CFF00] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#9CFF00]" />
+                  <span
+                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                      availableForProjects ? 'bg-[#9CFF00]' : 'bg-amber-400'
+                    }`}
+                  />
+                  <span
+                    className={`relative inline-flex rounded-full h-2 w-2 ${
+                      availableForProjects ? 'bg-[#9CFF00]' : 'bg-amber-400'
+                    }`}
+                  />
                 </span>
-                <span>OPEN FOR NEW PROJECTS</span>
+                <span>{availabilityLabel}</span>
               </div>
-              <p className="text-zinc-500">
-                LET&apos;S CREATE SOMETHING REMARKABLE TOGETHER.
-              </p>
+              <p className="text-zinc-500">{tagline}</p>
             </div>
           </div>
 

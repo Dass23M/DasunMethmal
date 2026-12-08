@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { portfolioItems } from '@/data/portfolio';
+import { portfolioItems, type PortfolioItem } from '@/data/portfolio';
 
 const FILTERS = [
   { id: 'all', label: 'ALL' },
@@ -13,10 +13,11 @@ const FILTERS = [
   { id: 'marketing', label: 'GROWTH' },
 ];
 
-export default function WorksArchiveClient() {
+export default function WorksArchiveClient({ projects }: { projects?: PortfolioItem[] }) {
   const [filter, setFilter] = useState('all');
+  const sourceItems = projects && projects.length > 0 ? projects : portfolioItems;
 
-  const filtered = portfolioItems.filter((item) => {
+  const filtered = sourceItems.filter((item) => {
     if (filter === 'all') return true;
     const cats = item.categories.toLowerCase();
     if (filter === 'ai') return cats.includes('ai') || cats.includes('machine learning');

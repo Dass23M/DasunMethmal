@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import type { TestimonialRecord } from '@/lib/cms/queries';
 
-const TESTIMONIALS_DATA = [
+const DEFAULT_TESTIMONIALS_DATA = [
   {
     id: 1,
     roleTag: 'FOUNDER OF TRAINMATE',
@@ -50,12 +51,25 @@ const TESTIMONIALS_DATA = [
 
 const WAVE_HEIGHTS = [28, 45, 32, 68, 52, 84, 62, 95, 76, 48, 88, 58, 36, 72, 42];
 
-export default function Testimonials() {
+export default function Testimonials({ items }: { items?: TestimonialRecord[] }) {
+  const TESTIMONIALS_DATA =
+    items && items.length > 0
+      ? items.map((t) => ({
+          id: t.id,
+          roleTag: t.role_tag,
+          quote: t.quote,
+          name: t.name,
+          position: t.position,
+          image: t.image,
+          pos: { top: t.pos_top || '25%', left: t.pos_left || '20%' },
+        }))
+      : DEFAULT_TESTIMONIALS_DATA;
+
   const sectionRef = useRef<HTMLElement>(null);
   const quoteRef = useRef<HTMLQuoteElement>(null);
   const authorRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const current = TESTIMONIALS_DATA[active];
+  const current = TESTIMONIALS_DATA[active % TESTIMONIALS_DATA.length] || TESTIMONIALS_DATA[0];
 
   useEffect(() => {
     if (!sectionRef.current) return;

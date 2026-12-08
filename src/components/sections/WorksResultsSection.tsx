@@ -5,20 +5,23 @@ import Link from 'next/link';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { portfolioItems } from '@/data/portfolio';
+import { portfolioItems, type PortfolioItem } from '@/data/portfolio';
 import Magnetic from '@/components/ui/Magnetic';
 
 interface WorksResultsSectionProps {
   limit?: number;
   showAllLink?: boolean;
+  projects?: PortfolioItem[];
 }
 
 export default function WorksResultsSection({
   limit,
   showAllLink = true,
+  projects,
 }: WorksResultsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const items = limit ? portfolioItems.slice(0, limit) : portfolioItems;
+  const sourceItems = projects && projects.length > 0 ? projects : portfolioItems;
+  const items = limit ? sourceItems.slice(0, limit) : sourceItems;
 
   useEffect(() => {
     if (!sectionRef.current) return;

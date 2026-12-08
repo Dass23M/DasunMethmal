@@ -3,6 +3,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import WorksArchiveClient from '@/components/sections/WorksArchiveClient';
 import Contact from '@/components/sections/Contact';
+import { getPublicProjects } from '@/lib/cms/queries';
 
 export const metadata: Metadata = {
   title: 'Works',
@@ -10,7 +11,9 @@ export const metadata: Metadata = {
     'Selected full-stack web apps, AI platforms, and digital products built by Dasun Methmal.',
 };
 
-export default function WorksPage() {
+export default async function WorksPage() {
+  const projects = await getPublicProjects();
+
   return (
     <>
       <Navbar />
@@ -26,7 +29,7 @@ export default function WorksPage() {
           </h1>
         </section>
 
-        <WorksArchiveClient />
+        <WorksArchiveClient projects={projects} />
         <Contact />
       </main>
       <Footer />

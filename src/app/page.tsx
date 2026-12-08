@@ -9,19 +9,34 @@ import WorksResultsSection from '@/components/sections/WorksResultsSection';
 import Testimonials from '@/components/sections/Testimonials';
 import SpotlightSection from '@/components/sections/SpotlightSection';
 import Contact from '@/components/sections/Contact';
+import {
+  getPublicProjects,
+  getPublicSiteSettings,
+  getPublicTestimonials,
+} from '@/lib/cms/queries';
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [projects, testimonials, settings] = await Promise.all([
+    getPublicProjects(),
+    getPublicTestimonials(),
+    getPublicSiteSettings(),
+  ]);
+
   return (
     <>
       <Navbar />
       <main id="main-content" className="w-full bg-[#080808] text-white">
         <Hero />
-        <About />
+        <About
+          availableForProjects={settings.available_for_projects}
+          availabilityLabel={settings.availability_label}
+          tagline={settings.tagline}
+        />
         <AcidBanner />
         <ServicesEditorial />
         <LogoSlider />
-        <WorksResultsSection />
-        <Testimonials />
+        <WorksResultsSection projects={projects} />
+        <Testimonials items={testimonials} />
         <SpotlightSection />
         <Contact />
       </main>

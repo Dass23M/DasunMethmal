@@ -99,8 +99,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, message: error.message }, { status: 500 });
   }
 
+  revalidatePath('/');
   revalidatePath('/blog');
   revalidatePath(`/blog/${slug}`);
+  revalidatePath('/sitemap.xml');
 
   return NextResponse.json({ ok: true, post: data });
 }
@@ -125,8 +127,10 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ ok: false, message: error.message }, { status: 500 });
   }
 
+  revalidatePath('/');
   revalidatePath('/blog');
   revalidatePath(`/blog/${slug}`);
+  revalidatePath('/sitemap.xml');
 
   return NextResponse.json({ ok: true });
 }

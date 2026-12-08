@@ -54,7 +54,7 @@ export async function POST() {
       slug: post.slug,
       title: post.title,
       description: post.description,
-      content: '',
+      content: post.content,
       author: post.author,
       published_date: post.date,
       read_time: post.readTime,

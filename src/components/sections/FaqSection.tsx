@@ -1,34 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-
-const FAQ_ITEMS = [
-  {
-    question: 'Can I update the website myself after launch?',
-    answer:
-      'Yes. I build clean, modular architectures with structured data or CMS integrations so you can easily update content without touching core code.',
-  },
-  {
-    question: 'How long does a typical project take?',
-    answer:
-      'Focused landing pages and brand websites take 1–2 weeks. Full-stack web applications and AI-integrated platforms typically span 3–8 weeks.',
-  },
-  {
-    question: 'Do I need final designs before we start?',
-    answer:
-      'Not at all. I handle end-to-end product execution — from UX structure and visual direction to full-stack engineering and deployment.',
-  },
-  {
-    question: 'Do you provide ongoing post-launch support?',
-    answer:
-      'Yes. I offer post-launch performance monitoring, feature iterations, SEO tuning, and technical support.',
-  },
-  {
-    question: 'What is your primary engineering stack?',
-    answer:
-      'Next.js, React, TypeScript, Node.js, Express, Python/Flask for ML microservices, PostgreSQL, MongoDB, and Tailwind CSS.',
-  },
-];
+import { FAQ_ITEMS_DATA as FAQ_ITEMS } from '@/lib/seo';
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);

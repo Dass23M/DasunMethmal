@@ -4,6 +4,11 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { portfolioSingles } from '@/data/portfolio';
 import { getPublicProjectSingles } from '@/lib/cms/queries';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildProjectJsonLd,
+} from '@/lib/seo';
 import PortfolioSliderClient from './PortfolioSliderClient';
 import BackButtonClient from './BackButtonClient';
 
@@ -22,16 +27,16 @@ export async function generateMetadata({ params }: Props) {
   const description = project
     ? project.subtitle || project.description1
     : 'Dasun Methmal Creative Engineer portfolio case study.';
-  const canonicalUrl = `https://www.dasunmethmal.com/portfolio/${params.id}`;
   const image = project?.images[0] || '/images/cover_bg_2.png';
 
-  return {
+  return buildPageMetadata({
     title,
     description,
-    alternates: { canonical: canonicalUrl },
-    openGraph: { title, description, url: canonicalUrl, type: 'article', images: [{ url: image, alt: title }] },
-    twitter: { card: 'summary_large_image', title, description, images: [image] },
-  };
+    path: `/portfolio/${params.id}`,
+    keywords: project?.techStack,
+    image,
+    type: 'article',
+  });
 }
 
 export default async function PortfolioSinglePage({ params }: Props) {
@@ -43,8 +48,32 @@ export default async function PortfolioSinglePage({ params }: Props) {
   const prevProject = projects[(currentIndex - 1 + projects.length) % projects.length];
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Works', path: '/works' },
+    { name: project.title, path: `/portfolio/${project.id}` },
+  ]);
+
+  const projectJsonLd = buildProjectJsonLd({
+    id: project.id,
+    title: project.title,
+    subtitle: project.subtitle,
+    description1: project.description1,
+    date: project.date,
+    image: project.images[0] || '/images/cover_bg_2.png',
+    techStack: project.techStack,
+    visitUrl: project.visitUrl,
+    githubUrl: project.githubUrl,
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([breadcrumbJsonLd, projectJsonLd]),
+        }}
+      />
       <Navbar />
       <main className="w-full bg-[#080808] text-white pt-24">
         {/* Top Hero */}

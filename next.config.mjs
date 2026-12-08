@@ -60,6 +60,21 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    const legacyBlogSlugs = [
+      'creative-poster-brand-visuals',
+      'social-media-promotional-banners',
+      'event-typography-poster-design',
+      'minimalist-brand-campaign-posts',
+      'product-launch-social-graphics',
+      'digital-marketing-ad-creative',
+    ];
+    return legacyBlogSlugs.map((slug) => ({
+      source: `/blog/${slug}`,
+      destination: '/blog',
+      permanent: true,
+    }));
+  },
   async headers() {
     if (!isProd) {
       return [

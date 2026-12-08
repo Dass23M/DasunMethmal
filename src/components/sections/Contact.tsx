@@ -5,7 +5,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Magnetic from '@/components/ui/Magnetic';
 
-export default function Contact() {
+export default function Contact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
+  const HeadingTag = headingAs;
   const sectionRef = useRef<HTMLElement>(null);
   const [formData, setFormData] = useState({
     name: '',
@@ -127,10 +128,10 @@ export default function Contact() {
               [CONTACT]
             </span>
 
-            <h2 className="font-display font-normal uppercase tracking-[-0.04em] leading-[0.9] text-[clamp(2.4rem,10.5vw,5.25rem)] text-white">
+            <HeadingTag className="font-display font-normal uppercase tracking-[-0.04em] leading-[0.9] text-[clamp(2.4rem,10.5vw,5.25rem)] text-white">
               Let&apos;s Build <br />
               <span className="text-[#9CFF00]">Together_</span>
-            </h2>
+            </HeadingTag>
 
             <p className="font-body text-sm sm:text-base text-zinc-400 leading-relaxed max-w-md">
               Available for full-stack web apps, AI integrations, UI/UX engineering, and growth-focused digital builds.

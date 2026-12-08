@@ -6,16 +6,33 @@ import SpotlightSection from '@/components/sections/SpotlightSection';
 import GithubSection from '@/components/sections/GithubSection';
 import LogoSlider from '@/components/sections/LogoSlider';
 import Contact from '@/components/sections/Contact';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'About',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'About Dasun Methmal — Full-Stack & AI Software Engineer in Sri Lanka',
   description:
-    'Learn about Dasun Methmal — Cardiff Metropolitan University Software Engineering graduate, Full-Stack Developer, AI Engineer, and Digital Strategist.',
-};
+    'Learn about Dasun Methmal — Cardiff Metropolitan University Software Engineering graduate based in Colombo, Sri Lanka, building scalable Next.js, TypeScript, Supabase, and AI/ML web products.',
+  path: '/about',
+  keywords: [
+    'About Dasun Methmal',
+    'Software Engineer Sri Lanka',
+    'Cardiff Metropolitan University Software Engineering',
+    'Full-Stack Developer Colombo',
+  ],
+});
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+]);
 
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Navbar />
       <main className="w-full bg-[#080808] text-white pt-20 sm:pt-24">
         {/* Editorial Page Header */}

@@ -31,9 +31,7 @@ export interface TestimonialRecord {
   sort_order: number;
 }
 
-export interface BlogPostWithContent extends BlogPost {
-  content?: string;
-}
+export type BlogPostWithContent = BlogPost;
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   id: 1,
@@ -189,21 +187,32 @@ export async function getPublicBlogPosts(): Promise<BlogPostWithContent[]> {
 
     if (error || !data || data.length === 0) return blogPosts;
 
-    return data.map((row, idx) => ({
-      id: idx + 1,
-      slug: row.slug,
-      title: row.title,
-      category: 'poster' as const,
-      description: row.description || '',
-      content: row.content || '',
-      author: row.author || 'Dasun Methmal',
-      date: row.published_date || '2025',
-      readTime: row.read_time || '4 min read',
-      image: row.cover_image || '/images/cover_bg_2.png',
-      heroImage: row.hero_image || row.cover_image || '/images/cover_bg_2.png',
-      categoryLabel: row.category_label || 'Design & Engineering',
-      tools: Array.isArray(row.tools) ? row.tools : [],
-    }));
+    return data.map((row, idx) => {
+      const staticMatch = blogPosts.find((p) => p.slug === row.slug);
+      return {
+        id: idx + 1,
+        slug: row.slug,
+        title: row.title,
+        category: 'engineering' as const,
+        description: row.description || '',
+        content: row.content || staticMatch?.content || '',
+        author: row.author || 'Dasun Methmal',
+        date: row.published_date || staticMatch?.date || 'Dec 2026',
+        publishedIso:
+          staticMatch?.publishedIso ||
+          (typeof row.created_at === 'string'
+            ? row.created_at.slice(0, 10)
+            : '2026-12-01'),
+        readTime: row.read_time || staticMatch?.readTime || '5 min read',
+        image: row.cover_image || '/images/cover_bg_2.png',
+        heroImage: row.hero_image || row.cover_image || '/images/cover_bg_2.png',
+        categoryLabel: row.category_label || 'Engineering',
+        tools: Array.isArray(row.tools) ? row.tools : [],
+        keywords:
+          staticMatch?.keywords ||
+          (Array.isArray(row.tools) ? row.tools : []),
+      };
+    });
   } catch {
     return blogPosts;
   }

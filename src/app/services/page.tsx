@@ -5,12 +5,33 @@ import ServicesEditorial from '@/components/sections/ServicesEditorial';
 import AcidBanner from '@/components/sections/AcidBanner';
 import FaqSection from '@/components/sections/FaqSection';
 import Contact from '@/components/sections/Contact';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  buildProfessionalServiceJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Services',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Full-Stack Web, Next.js, UI/UX & AI Development Services (Sri Lanka & Worldwide)',
   description:
-    'Full-stack web development, UI/UX engineering, AI/ML integration, and digital growth services by Dasun Methmal.',
-};
+    'Hire Dasun Methmal for custom Next.js & TypeScript web applications, Supabase backends, UI/UX design systems, Python AI/ML integrations, and Technical SEO optimization.',
+  path: '/services',
+  keywords: [
+    'Full-Stack Web Development Sri Lanka',
+    'Hire Next.js Developer',
+    'Freelance AI Engineer Sri Lanka',
+    'UI/UX Engineering Services',
+    'Technical SEO Next.js',
+  ],
+});
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services' },
+]);
+const serviceJsonLd = buildProfessionalServiceJsonLd();
+const faqJsonLd = buildFaqJsonLd();
 
 const PROCESS_STEPS = [
   {
@@ -38,6 +59,12 @@ const PROCESS_STEPS = [
 export default function ServicesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([breadcrumbJsonLd, serviceJsonLd, faqJsonLd]),
+        }}
+      />
       <Navbar />
       <main className="w-full bg-[#080808] text-white pt-20 sm:pt-24">
         <section className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-8 sm:pb-12">

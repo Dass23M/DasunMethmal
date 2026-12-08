@@ -14,10 +14,10 @@ const siteUrl =
 const siteName = 'Dasun Methmal';
 
 const siteTitle =
-  'Dasun Methmal | Creative Engineer, Full-Stack & AI';
+  'Dasun Methmal | Full-Stack Developer, AI Engineer & UI/UX Designer (Sri Lanka)';
 
 const siteDescription =
-  'Dasun Methmal is a Sri Lanka-based Creative Engineer & Software Engineering graduate specializing in Full-Stack Development, UI/UX, AI Systems, and Digital Growth.';
+  'Dasun Methmal is a Sri Lanka-based Freelance Full-Stack Developer & Creative Software Engineer specializing in Next.js, TypeScript, Supabase, AI/ML Systems, and High-Performance Web Applications.';
 
 export const viewport: Viewport = {
   themeColor: '#080808',
@@ -34,22 +34,32 @@ export const metadata: Metadata = {
   description: siteDescription,
   keywords: [
     'Dasun Methmal',
+    'Full-Stack Developer Sri Lanka',
+    'Freelance Web Developer Colombo',
+    'Next.js Developer Sri Lanka',
+    'Supabase Full-Stack Developer',
+    'AI Engineer Sri Lanka',
     'Creative Engineer',
-    'Full-Stack Developer',
-    'AI Engineer',
+    'React TypeScript Developer',
     'UI/UX Designer',
-    'Digital Marketing',
-    'Next.js Developer',
-    'React Developer',
     'Cardiff Metropolitan University',
   ],
-  authors: [{ name: 'Dasun Methmal', url: 'https://github.com/Dass23M' }],
+  authors: [{ name: 'Dasun Methmal', url: siteUrl }],
   creator: 'Dasun Methmal',
   publisher: 'Dasun Methmal',
   applicationName: 'Dasun Methmal Portfolio',
   category: 'technology',
-  robots: { index: true, follow: true },
-  alternates: { canonical: siteUrl },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   icons: { icon: '/icon.svg', shortcut: '/icon.svg', apple: '/icon.svg' },
   openGraph: {
     type: 'website',
@@ -85,8 +95,29 @@ const jsonLd = {
       '@id': `${siteUrl}/#person`,
       name: 'Dasun Methmal',
       url: siteUrl,
-      jobTitle: 'Creative Engineer & Full-Stack Developer',
+      image: `${siteUrl}/images/methmal1.png`,
+      email: 'mailto:dasunmethmal23@gmail.com',
+      telephone: '+94703056192',
+      jobTitle: 'Full-Stack Software Engineer & AI Developer',
       description: siteDescription,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Colombo',
+        addressCountry: 'LK',
+      },
+      knowsAbout: [
+        'Next.js',
+        'React',
+        'TypeScript',
+        'Node.js',
+        'Supabase',
+        'PostgreSQL',
+        'Python',
+        'Machine Learning',
+        'UI/UX Engineering',
+        'Technical SEO',
+        'Web Security',
+      ],
       alumniOf: {
         '@type': 'CollegeOrUniversity',
         name: 'Cardiff Metropolitan University',

@@ -7,7 +7,9 @@ function isPlaceholder(value: string): boolean {
 }
 
 export function getSupabaseUrl(): string {
-  return cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_URL);
+  return cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_URL)
+    .replace(/\/rest\/v1\/?$/i, '')
+    .replace(/\/+$/, '');
 }
 
 export function getSupabaseAnonKey(): string {

@@ -257,6 +257,16 @@ create policy "Admin delete portfolio media"
   using (bucket_id = 'portfolio-media' and public.is_admin());
 
 -- ============================================================================
+-- EXPLICIT ROLE GRANTS (Required on Supabase projects created with
+-- "Grant API access to new tables automatically" disabled)
+-- ============================================================================
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.projects, public.blog_posts, public.site_settings, public.testimonials to anon, authenticated;
+grant all on public.projects, public.blog_posts, public.contact_messages, public.site_settings, public.testimonials to service_role;
+grant insert, update, delete on public.projects, public.blog_posts, public.contact_messages, public.site_settings, public.testimonials to authenticated;
+grant execute on function public.is_admin() to anon, authenticated, service_role;
+
+-- ============================================================================
 -- ONE-TIME ADMIN ROLE ASSIGNMENT (run AFTER creating your user in Auth -> Users)
 -- Replace with your exact admin email and uncomment to run:
 -- ============================================================================

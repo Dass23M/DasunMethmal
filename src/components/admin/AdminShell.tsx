@@ -37,9 +37,9 @@ export default function AdminShell({
   const handleLogout = async () => {
     setSigningOut(true);
     try {
-      await fetch('/api/admin/auth/logout', { method: 'POST' });
+      await fetch('/api/admin/auth/logout?lock=1', { method: 'POST' });
     } finally {
-      router.push('/admin/login');
+      router.push('/');
       router.refresh();
     }
   };

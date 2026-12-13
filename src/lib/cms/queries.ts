@@ -1,5 +1,5 @@
 import { portfolioItems, portfolioSingles, type PortfolioItem, type PortfolioSingle } from '@/data/portfolio';
-import { blogPosts, type BlogPost } from '@/data/blog';
+import { blogPosts, draftBlogPosts, type BlogPost } from '@/data/blog';
 import { createSupabaseAdminClient, createSupabaseServerClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 
@@ -187,8 +187,10 @@ export async function getPublicBlogPosts(): Promise<BlogPostWithContent[]> {
 
     if (error || !data || data.length === 0) return blogPosts;
 
+    const allKnownPosts = [...blogPosts, ...draftBlogPosts];
+
     return data.map((row, idx) => {
-      const staticMatch = blogPosts.find((p) => p.slug === row.slug);
+      const staticMatch = allKnownPosts.find((p) => p.slug === row.slug);
       return {
         id: idx + 1,
         slug: row.slug,

@@ -615,6 +615,504 @@ Every web application I engineer ships with OWASP headers, hardened APIs, and ro
   },
 ];
 
+export const draftBlogPosts: BlogPost[] = [
+  {
+    id: 7,
+    slug: 'saas-mvp-development-cost-timeline-2026-guide',
+    title: 'SaaS MVP Development in 2026: Realistic Cost, Tech Stack & 6-Week Launch Blueprint',
+    seoTitle: 'SaaS MVP Cost, Stack & 6-Week Plan [2026]',
+    category: 'freelance',
+    categoryLabel: 'SaaS & Startups',
+    author: 'Dasun Methmal',
+    readTime: '8 min read',
+    image: '/images/blog/saas-mvp-launch-blueprint.webp',
+    heroImage: '/images/blog/saas-mvp-launch-blueprint.webp',
+    date: 'Dec 2026',
+    publishedIso: '2026-12-15',
+    tools: ['Next.js', 'TypeScript', 'Supabase', 'Stripe', 'Vercel'],
+    keywords: [
+      'SaaS MVP development cost 2026',
+      'build SaaS MVP Next.js Supabase',
+      'hire SaaS developer Sri Lanka',
+      '6 week MVP launch roadmap',
+    ],
+    keyTakeaways: [
+      'A focused, revenue-ready **SaaS MVP** ships in **4 to 6 weeks** when built on Next.js App Router, TypeScript, Supabase PostgreSQL, and Stripe.',
+      'Avoid premature microservices or bloated agency retainers — ship **one core workflow**, database-enforced **Row-Level Security**, and verified webhook billing first.',
+      'Partnering directly with an independent full-stack engineer cuts 40–60% agency overhead while giving you full Git repository ownership.',
+    ],
+    faqs: [
+      {
+        question: 'How much does a custom SaaS MVP cost in 2026?',
+        answer:
+          'A lean, production-grade SaaS MVP with authentication, PostgreSQL database, Stripe subscriptions, and a custom admin dashboard typically ranges from $1,800 to $6,000+ depending on third-party APIs, AI features, and UI complexity.',
+      },
+      {
+        question: 'Why choose Next.js + Supabase over a no-code tool for a SaaS MVP?',
+        answer:
+          'No-code tools hit performance, pricing, and custom-logic walls as soon as real customers onboard. Next.js + Supabase ships nearly as fast while giving you clean TypeScript code, full SQL control, and zero platform lock-in.',
+      },
+      {
+        question: 'Can you integrate Stripe subscriptions and multi-tenant workspaces from day one?',
+        answer:
+          'Yes. Multi-tenant organization tables guarded by Supabase Row-Level Security and verified Stripe Checkout webhook handlers are included in our standard 6-week MVP architecture.',
+      },
+    ],
+    description:
+      'A practical founder guide to scoping, pricing, and shipping a production-ready SaaS MVP in 6 weeks using Next.js, TypeScript, Supabase, and Stripe without wasting budget on over-engineering.',
+    content: `## Why Most First-Time SaaS MVPs Overshoot Budget and Deadline
+
+Startups rarely fail because they lacked features on launch day — they stall because months of engineering budget disappeared into custom auth servers, premature microservices, and bloated agency processes before a single paying user ever logged in.
+
+In 2026, a lean full-stack architecture lets a focused founder ship a secure, multi-tenant SaaS MVP in **4 to 6 weeks** while preserving clean TypeScript code that scales effortlessly once recurring revenue arrives.
+
+## The Proven 2026 SaaS MVP Tech Stack
+
+Choosing boring, battle-tested tools removes weeks of boilerplate and keeps monthly cloud bills near zero during early traction:
+
+| SaaS Layer | Recommended Tooling | Why It Wins for MVPs |
+|---|---|---|
+| **Frontend & Edge SSR** | Next.js App Router + TypeScript + Tailwind | Instant SEO landing pages + authenticated app in one repo |
+| **Database & Auth** | Supabase PostgreSQL + Auth + Storage | Relational SQL, OAuth/email login, and Row-Level Security |
+| **Subscriptions & Billing** | Stripe Checkout + Verified Webhooks | PCI-compliant billing without building custom checkout forms |
+| **Hosting & CI/CD** | Vercel | Zero-downtime preview deploys on every Git push |
+
+## Verified Stripe Webhook Pattern for SaaS Subscriptions
+
+Never upgrade a user's subscription tier on the client redirect URL. Always verify Stripe's cryptographic signature inside a dedicated Next.js Route Handler before updating PostgreSQL:
+
+\`\`\`ts
+import { NextResponse } from 'next/server';
+import Stripe from 'stripe';
+import { createSupabaseAdminClient } from '@/lib/supabase/server';
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+
+export async function POST(req: Request) {
+  const sig = req.headers.get('stripe-signature') || '';
+  const rawBody = await req.text();
+
+  let event: Stripe.Event;
+  try {
+    event = stripe.webhooks.constructEvent(rawBody, sig, process.env.STRIPE_WEBHOOK_SECRET!);
+  } catch {
+    return NextResponse.json({ ok: false, message: 'Invalid signature' }, { status: 400 });
+  }
+
+  if (event.type === 'checkout.session.completed') {
+    const session = event.data.object as Stripe.Checkout.Session;
+    const db = createSupabaseAdminClient();
+    await db?.from('subscriptions').upsert({
+      user_id: session.client_reference_id,
+      stripe_customer_id: String(session.customer),
+      status: 'active',
+    });
+  }
+
+  return NextResponse.json({ received: true });
+}
+\`\`\`
+
+## A Realistic 6-Week MVP Execution Roadmap
+
+Structured milestone delivery keeps founders in control of both scope and cash flow:
+
+- **Week 1 — Product Scoping & Schema Design:** Lock down the single core workflow, user roles, PostgreSQL tables, and wireframes.
+- **Week 2 — Core UI System & Landing Page:** Build responsive auth flows, dashboard shell, and a high-converting SEO landing page.
+- **Week 3–4 — Core Application Logic & APIs:** Implement the primary product workflow, server-side validation, RLS policies, and email notifications.
+- **Week 5 — Billing, Admin Controls & Edge Cases:** Wire Stripe webhooks, usage limits, error boundaries, and internal admin visibility.
+- **Week 6 — Security Audit, Core Web Vitals & Launch:** Run our [OWASP Security Checklist](/blog/modern-web-application-security-checklist-owasp), mobile QA, Google Search Console setup, and production launch.
+
+## Ready to Turn Your SaaS Idea Into a Live Product?
+
+If you are validating a B2B SaaS concept or preparing for investor demos, review our [Full-Stack & SaaS Services](/services), browse [live engineering case studies](/works), or [reach out via Contact](/contact) with your core workflow for a concrete milestone estimate.`,
+  },
+  {
+    id: 8,
+    slug: 'custom-admin-dashboard-internal-tools-nextjs-guide',
+    title: 'Building Fast Custom Admin Dashboards & Internal Tools with Next.js, TypeScript & PostgreSQL',
+    seoTitle: 'Custom Next.js Admin Dashboards Guide [2026]',
+    category: 'engineering',
+    categoryLabel: 'Full-Stack Engineering',
+    author: 'Dasun Methmal',
+    readTime: '7 min read',
+    image: '/images/blog/custom-admin-dashboard-architecture.webp',
+    heroImage: '/images/blog/custom-admin-dashboard-architecture.webp',
+    date: 'Dec 2026',
+    publishedIso: '2026-12-22',
+    tools: ['Next.js', 'TypeScript', 'PostgreSQL', 'RBAC', 'Tailwind CSS'],
+    keywords: [
+      'custom admin dashboard Next.js',
+      'internal business tools developer',
+      'Next.js PostgreSQL CRM portal',
+      'RBAC admin panel TypeScript',
+    ],
+    keyTakeaways: [
+      'Replacing fragmented spreadsheets with a **custom Next.js + PostgreSQL admin portal** eliminates copy-paste errors and per-seat SaaS fees.',
+      'Fetch live operational metrics inside **Next.js Server Components** so dashboards open instantaneously without client spinner waterfalls.',
+      'Enforce **Role-Based Access Control (RBAC)** across Edge Middleware, API Route Handlers, and PostgreSQL Row-Level Security.',
+    ],
+    faqs: [
+      {
+        question: 'When should a business build a custom admin dashboard instead of using Airtable or Notion?',
+        answer:
+          'When you need strict role permissions, automated transactional emails or PDF invoices, high-volume reporting (50,000+ rows), custom approval workflows, or want to stop paying growing per-user monthly SaaS fees.',
+      },
+      {
+        question: 'Can a custom Next.js admin portal be hidden from public search engines and bots?',
+        answer:
+          'Yes. Admin routes are excluded from sitemaps, tagged with X-Robots-Tag: noindex, protected by httpOnly session cookies, and can even be gated behind an edge stealth cookie returning 404 to unauthorized visitors.',
+      },
+      {
+        question: 'How fast can a custom internal operations dashboard be delivered?',
+        answer:
+          'A focused internal portal (CRM, booking manager, inventory console, or CMS) typically ships in 2 to 4 weeks using Next.js App Router and Supabase PostgreSQL.',
+      },
+    ],
+    description:
+      'When spreadsheets, Airtable, and clunky SaaS tools slow down operations, a custom Next.js + PostgreSQL admin portal unifies workflows, permissions, and live analytics in one fast interface.',
+    content: `## Signs Your Business Has Outgrown Spreadsheets & Off-the-Shelf Tools
+
+Almost every growing company starts on Google Sheets, WhatsApp threads, and disconnected SaaS subscriptions. Eventually, manual copy-pasting causes costly operational leaks: duplicate client records, missed sales inquiries, broken formulas, and zero visibility into real-time margins.
+
+A custom-engineered internal admin console replaces fragmented workflows with one tailored web application built around your exact business rules — with **zero per-seat SaaS licensing taxes** as your team grows.
+
+## Spreadsheets vs. SaaS Builders vs. Custom Next.js Portal
+
+| Capability | Spreadsheets / Airtable | Custom Next.js + PostgreSQL Portal |
+|---|---|---|
+| **Per-User Pricing** | Scales up every time you hire staff | **$0 per seat** (flat infrastructure) |
+| **Access Security** | Coarse sheet-level sharing | Granular **RBAC + PostgreSQL RLS** per row & role |
+| **Workflow Automation** | Fragile Zapier/Make glue | Native transactional emails, webhooks & audit logs |
+| **Scale & Speed** | Lags above 20k–50k records | Indexed SQL pagination handles **1M+ rows** cleanly |
+
+## Core Architecture of a Production Admin Portal
+
+Internal business tools handle your highest-value operational data, so architectural discipline matters just as much as clean UI:
+
+1. **Server-Rendered Initial Loads:** Fetch live PostgreSQL metrics and tables directly inside Next.js Server Components so dashboards open immediately without client spinner waterfalls.
+2. **Granular Role-Based Access Control (RBAC):** Separate Super Admin, Manager, and Staff permissions enforced consistently in middleware, API Route Handlers, and PostgreSQL.
+3. **Server-Side Search & Pagination:** Never download 10,000 rows to filter in browser memory — paginate cleanly at the SQL layer.
+4. **Automated Notifications & Exports:** Trigger transactional emails, PDF invoices, or CSV exports automatically when records change state.
+
+Here is a clean server-side admin guard helper reused across every protected API Route Handler:
+
+\`\`\`ts
+import { NextResponse } from 'next/server';
+import { getVerifiedAdminUser } from '@/lib/admin/auth';
+
+export async function requireAdminApi() {
+  const user = await getVerifiedAdminUser();
+  if (!user) {
+    return {
+      user: null,
+      errorResponse: NextResponse.json({ ok: false, message: 'Unauthorized' }, { status: 401 }),
+    };
+  }
+  return { user, errorResponse: null };
+}
+\`\`\`
+
+## Designing Dashboards Teams Actually Enjoy Using
+
+Great internal tools prioritize clarity and speed over decorative clutter. Keyboard-friendly forms, optimistic UI updates, clear status badges, and responsive mobile layouts let founders and managers approve orders, reply to leads, or publish updates from any device in seconds.
+
+## Need a Custom Operations Portal or Client Dashboard?
+
+Whether you need a custom CRM, booking management console, inventory tracker, or CMS-backed business portal, explore [our full-stack services](/services), review [selected projects](/works), or [send your workflow brief via Contact](/contact).`,
+  },
+  {
+    id: 9,
+    slug: 'rest-api-vs-server-actions-nextjs-architecture-guide',
+    title: 'Next.js Server Actions vs. REST APIs in 2026: Choosing the Right Backend Pattern for Scale',
+    seoTitle: 'Next.js Server Actions vs REST APIs [2026]',
+    category: 'engineering',
+    categoryLabel: 'Backend & APIs',
+    author: 'Dasun Methmal',
+    readTime: '8 min read',
+    image: '/images/blog/nextjs-api-server-actions-architecture.webp',
+    heroImage: '/images/blog/nextjs-api-server-actions-architecture.webp',
+    date: 'Dec 2026',
+    publishedIso: '2026-12-29',
+    tools: ['Next.js', 'Node.js', 'REST APIs', 'TypeScript', 'Zod'],
+    keywords: [
+      'Next.js Server Actions vs REST API',
+      'Next.js Route Handlers best practices',
+      'TypeScript backend architecture',
+      'scalable Next.js API design',
+    ],
+    keyTakeaways: [
+      'Use **Server Actions** for internal, Next.js-only form mutations tightly coupled with \`revalidatePath()\` cache invalidation.',
+      'Use **REST Route Handlers (\`/api/*\`)** for webhooks, mobile/external clients, streaming AI responses, file uploads, and strict IP rate limiting.',
+      'Never rely on obscurity — **both** Server Actions and Route Handlers are public HTTP endpoints and must authenticate and validate every request on the server.',
+    ],
+    faqs: [
+      {
+        question: 'Are Next.js Server Actions secure by default?',
+        answer:
+          'Server Actions include built-in CSRF origin protection and encrypted closure handling, but they are still reachable via HTTP POST. You must still verify authentication, authorization, and input schemas inside every Server Action.',
+      },
+      {
+        question: 'Can a React Native or Flutter mobile app call Next.js Server Actions?',
+        answer:
+          'No — Server Actions use an internal Next.js wire protocol meant strictly for your Next.js web frontend. If you plan to support mobile apps or partner webhooks, expose clean REST Route Handlers under /api/*.',
+      },
+      {
+        question: 'Can I mix Server Actions and REST APIs in the same Next.js project?',
+        answer:
+          'Yes, and that hybrid pattern is ideal: use Server Actions for simple internal admin mutations and /api/* Route Handlers for public forms, webhooks, file uploads, and external integrations.',
+      },
+    ],
+    description:
+      'A senior engineering breakdown of when to use Next.js Server Actions versus dedicated REST API Route Handlers — covering caching, mobile clients, webhook security, and rate limiting.',
+    content: `## Clearing Up the Biggest Architecture Debate in Modern Next.js
+
+With Next.js App Router, engineers can mutate database state through **Server Actions** or expose explicit HTTP endpoints via **Route Handlers (\`/api/*\`)**. Picking the wrong boundary creates painful refactoring later — especially when a business adds a mobile app, Stripe webhooks, or third-party integrations.
+
+Clean production architectures do not choose one dogmatically; they assign each pattern to the job it performs best.
+
+## Decision Matrix: Server Actions vs. REST Route Handlers
+
+| Requirement | Server Actions | REST Route Handlers (\`/api/*\`) |
+|---|---|---|
+| **Internal Web Form Mutations** | **Best fit** (zero fetch boilerplate) | Extra client fetch wrapper needed |
+| **Third-Party Webhooks (Stripe, GitHub)** | Not supported | **Required** (raw body + signature header) |
+| **Mobile Apps / External Consumers** | Not supported | **Required** (standard JSON HTTP contract) |
+| **IP Rate Limiting & Custom HTTP Codes** | Awkward | **Clean** (\`400\`, \`401\`, \`413\`, \`429\`) |
+| **AI Token Streaming / Multipart Uploads** | Limited | **Best fit** (SSE & \`FormData\` streams) |
+
+## When Dedicated REST Route Handlers Are Essential
+
+Always choose explicit \`/api/*\` Route Handlers whenever external systems, strict HTTP semantics, or edge abuse protection are involved:
+
+\`\`\`ts
+import { NextResponse } from 'next/server';
+
+export async function POST(request: Request) {
+  const contentLength = Number(request.headers.get('content-length') || '0');
+  if (contentLength > 16_384) {
+    return NextResponse.json({ ok: false, message: 'Payload too large.' }, { status: 413 });
+  }
+
+  const body = (await request.json().catch(() => null)) as { email?: string } | null;
+  if (!body?.email || !body.email.includes('@')) {
+    return NextResponse.json({ ok: false, message: 'Valid email is required.' }, { status: 400 });
+  }
+
+  return NextResponse.json({ ok: true }, { status: 200 });
+}
+\`\`\`
+
+Explicit status codes (\`413\`, \`400\`, \`429\`) make debugging, automated monitoring, and client retry logic dramatically cleaner.
+
+## Universal Security Rules for Both Patterns
+
+Never assume a Server Action or API route is private simply because it is only imported inside an admin component. Every mutation must:
+
+1. **Re-verify the session and role on the server** before reading or writing database records.
+2. **Validate every field type, length, and format** with strict TypeScript guards or Zod schemas.
+3. **Enforce database-level authorization** via PostgreSQL Row-Level Security as covered in our [Next.js & Supabase Production Guide](/blog/nextjs-supabase-production-architecture-guide).
+
+## Architecting a Clean Full-Stack Backend?
+
+If your team needs a scalable TypeScript/Next.js API layer or wants to refactor a complex codebase before scaling traffic, review our [Backend & Full-Stack Services](/services) or [schedule an architecture review](/contact).`,
+  },
+  {
+    id: 10,
+    slug: 'ai-agents-rag-workflows-business-automation-guide',
+    title: 'Building Production AI Agents & RAG Knowledge Systems for Business Automation',
+    seoTitle: 'Production AI Agents & RAG Systems [2026]',
+    category: 'ai',
+    categoryLabel: 'AI & Automation',
+    author: 'Dasun Methmal',
+    readTime: '8 min read',
+    image: '/images/blog/ai-agents-rag-automation.webp',
+    heroImage: '/images/blog/ai-agents-rag-automation.webp',
+    date: 'Jan 2027',
+    publishedIso: '2027-01-05',
+    tools: ['Python', 'RAG', 'LLMs', 'Vector DB', 'Next.js'],
+    keywords: [
+      'RAG knowledge system developer',
+      'business AI agents automation',
+      'pgvector Next.js AI chatbot',
+      'hire AI automation engineer',
+    ],
+    keyTakeaways: [
+      'Generic chatbots hallucinate because they lack live business context — **RAG (Retrieval-Augmented Generation)** grounds answers in verified docs with citations.',
+      'Combine **pgvector semantic search** with **keyword matching** so exact product SKUs, error codes, and policy numbers are never missed.',
+      'Wrap every AI tool-calling agent in **strict schema guardrails, permission checks, and latency/cost limits**.',
+    ],
+    faqs: [
+      {
+        question: 'How does RAG stop an AI assistant from hallucinating wrong company info?',
+        answer:
+          'Instead of relying on static model training memory, RAG retrieves the exact matching paragraphs from your company database or PDFs at query time and instructs the model to answer strictly from those verified sources with citations.',
+      },
+      {
+        question: 'Do we need a separate vector database like Pinecone for a medium-sized business?',
+        answer:
+          'Often no. If you already run PostgreSQL or Supabase, enabling the pgvector extension lets you store embeddings right next to your relational user and permission tables with zero extra vendor cost.',
+      },
+      {
+        question: 'What tasks can AI agents automate safely in a business web app?',
+        answer:
+          'High-ROI safe workflows include customer support Q&A with citations, lead qualification & CRM tagging, invoice/document field extraction, and drafting responses for human one-click approval.',
+      },
+    ],
+    description:
+      'How businesses deploy reliable Retrieval-Augmented Generation (RAG) assistants and tool-calling AI agents grounded in private company documents, CRM data, and strict guardrails.',
+    content: `## Why Generic Chatbots Fail — And Why Grounded RAG Systems Win
+
+Pasting an ungrounded LLM chat widget onto a business website rarely delivers ROI. Without access to live pricing, internal SOPs, inventory status, or verified documentation, generic models guess answers, invent policies, and erode customer trust.
+
+Production **Retrieval-Augmented Generation (RAG)** solves this by retrieving exact, permission-checked snippets from your verified company knowledge base before the model generates a response — turning AI into an accurate, auditable assistant that cites its sources.
+
+## High-ROI AI Agent Use Cases Businesses Ship Today
+
+| Workflow | How It Works | Measurable Business Impact |
+|---|---|---|
+| **Support & Lead Copilot** | Answers from verified docs + books discovery calls | Cuts repetitive support tickets by 40–60% |
+| **Internal Knowledge Search** | Queries SOPs, contracts & PDFs with page citations | Saves hours of manual Slack/Drive searching |
+| **Document & Invoice Parser** | Extracts structured JSON into PostgreSQL for approval | Eliminates manual data entry errors |
+
+## Hybrid Retrieval Pattern (PostgreSQL + pgvector)
+
+Semantic vector search alone struggles with exact invoice IDs, SKU codes, or acronyms. Combining **pgvector cosine similarity** with PostgreSQL full-text search gives far higher retrieval accuracy in a single SQL query:
+
+\`\`\`sql
+-- Hybrid vector + keyword retrieval inside PostgreSQL (pgvector)
+SELECT
+  id,
+  title,
+  content,
+  1 - (embedding <=> $1::vector) AS semantic_score
+FROM knowledge_chunks
+WHERE
+  organization_id = $2
+  AND (
+    1 - (embedding <=> $1::vector) > 0.72
+    OR to_tsvector('english', content) @@ plainto_tsquery('english', $3)
+  )
+ORDER BY semantic_score DESC
+LIMIT 6;
+\`\`\`
+
+Keeping embeddings inside the same PostgreSQL database as your \`organization_id\` permissions also guarantees multi-tenant data isolation automatically.
+
+## Production Engineering Checklist for Reliable AI Systems
+
+Shipping AI safely requires disciplined software engineering around the model:
+
+1. **Deterministic Tool Guardrails:** Restrict AI agents to explicit, schema-validated actions (e.g., \`createDraftQuote\`, \`searchDocs\`) with human approval before destructive writes.
+2. **Cost, Latency & Fallback Controls:** Stream responses via Server-Sent Events into a clean Next.js UI, cache frequent answers, and return graceful fallbacks if an upstream LLM API times out.
+3. **Evaluation Suites:** Test your RAG pipeline against 25–50 real customer questions before launch so prompt or chunking changes never silently degrade accuracy.
+
+For more on pairing Next.js frontends with Python AI microservices, read our [Practical AI & ML Web Integration Guide](/blog/ai-integration-for-business-web-apps).
+
+## Ready to Deploy Practical AI Automation in Your Business?
+
+From custom RAG knowledge portals to Python + Next.js AI workflow tools, explore our [AI Engineering Services](/services) or [contact me](/contact) to scope a focused, high-ROI AI build.`,
+  },
+  {
+    id: 11,
+    slug: 'postgresql-schema-design-indexing-high-traffic-apps',
+    title: 'PostgreSQL Schema Design & Indexing Guide: Preventing Slow Queries Before Launch',
+    seoTitle: 'PostgreSQL Indexing & Schema Guide [2026]',
+    category: 'performance',
+    categoryLabel: 'Database Engineering',
+    author: 'Dasun Methmal',
+    readTime: '8 min read',
+    image: '/images/blog/postgresql-database-indexing-core.webp',
+    heroImage: '/images/blog/postgresql-database-indexing-core.webp',
+    date: 'Jan 2027',
+    publishedIso: '2027-01-12',
+    tools: ['PostgreSQL', 'Supabase', 'SQL', 'Indexing', 'Performance'],
+    keywords: [
+      'PostgreSQL indexing best practices',
+      'Supabase database performance tuning',
+      'PostgreSQL composite index guide',
+      'prevent slow SQL queries Next.js',
+    ],
+    keyTakeaways: [
+      'Apps that feel instant with 50 test rows often stall at 50,000+ rows due to **missing foreign-key and composite indexes**.',
+      'Match **composite index column order** to your \`WHERE\` equality filters first, followed by \`ORDER BY\` sort columns.',
+      'Use **partial indexes** (\`WHERE published = true\`) and \`EXPLAIN (ANALYZE, BUFFERS)\` to shrink index RAM usage and keep queries under **3ms**.',
+    ],
+    faqs: [
+      {
+        question: 'Does PostgreSQL automatically create indexes on foreign keys?',
+        answer:
+          'No. PostgreSQL automatically indexes PRIMARY KEY and UNIQUE constraints, but it does NOT auto-index foreign-key columns on child tables. Adding them manually prevents slow JOINs and table locks during parent deletes.',
+      },
+      {
+        question: 'Why can Supabase Row-Level Security (RLS) slow down queries?',
+        answer:
+          'Because RLS injects extra WHERE conditions (such as organization_id or user_id checks) into every query. If the columns referenced inside your RLS policy are unindexed, PostgreSQL falls back to sequential scans.',
+      },
+      {
+        question: 'Should I index every column in my PostgreSQL table?',
+        answer:
+          'No. Every index slows down INSERT and UPDATE operations and consumes disk/RAM. Create targeted composite and partial indexes based on your actual hot query patterns verified with EXPLAIN ANALYZE.',
+      },
+    ],
+    description:
+      'Practical PostgreSQL and Supabase database engineering patterns — composite indexes, foreign-key indexing, RLS performance tuning, and query profiling for fast production web apps.',
+    content: `## Why Fast Apps Suddenly Crawl After 50,000 Rows
+
+During local development with 20 test records, almost every SQL query returns in under 2 milliseconds. Six months after launch, once real users generate tens of thousands of orders, messages, or analytics events, unindexed tables trigger full sequential scans that spike CPU usage and stall page loads.
+
+Designing clean relational schemas and targeted indexes before launch prevents painful production migrations later.
+
+## 5 High-Impact PostgreSQL Rules for Production Web Apps
+
+| Pattern | Example Scenario | Performance Impact |
+|---|---|---|
+| **Foreign-Key Index** | \`orders(user_id)\` | Eliminates slow \`JOIN\` scans & parent-delete locks |
+| **Composite Index** | \`WHERE status = 'unread' ORDER BY created_at DESC\` | Satisfies filter + sort in a single index scan |
+| **Partial Index** | \`WHERE published = true\` | Up to **90% smaller** index footprint in RAM |
+| **RLS Column Index** | Columns checked in Supabase RLS policies | Keeps row-level security overhead near zero |
+| **Slim Projections** | Select list fields instead of \`SELECT *\` | Keeps large markdown/JSON blobs off hot paths |
+
+## Production Indexing SQL Blueprint
+
+Here is how a single composite + partial index keeps both a public blog feed and an admin inbox under 3 milliseconds even at scale:
+
+\`\`\`sql
+-- 1. Partial index for public published articles ordered for display
+CREATE INDEX IF NOT EXISTS idx_blog_posts_public_feed
+ON public.blog_posts (sort_order ASC, created_at DESC)
+WHERE published = true;
+
+-- 2. Composite index for admin unread inbox filtering + sorting
+CREATE INDEX IF NOT EXISTS idx_contact_messages_status_created
+ON public.contact_messages (status, created_at DESC);
+
+-- 3. Always index foreign keys on child tables
+CREATE INDEX IF NOT EXISTS idx_invoices_organization_id
+ON public.invoices (organization_id);
+\`\`\`
+
+## Measure With EXPLAIN ANALYZE, Never Guess
+
+Before adding random indexes (which add write overhead on \`INSERT\` and \`UPDATE\`), inspect the actual query plan in PostgreSQL:
+
+\`\`\`sql
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT slug, title, published_date
+FROM public.blog_posts
+WHERE published = true
+ORDER BY sort_order ASC, created_at DESC
+LIMIT 10;
+\`\`\`
+
+Replacing a \`Seq Scan\` with an \`Index Scan\` or \`Index Only Scan\` routinely cuts query latency from **400ms down to under 3ms** — directly improving Next.js Server Component TTFB as covered in our [Next.js Core Web Vitals Checklist](/blog/nextjs-core-web-vitals-performance-checklist).
+
+## Dealing With a Slow Database or Planning a New Platform?
+
+Whether you are designing a clean multi-tenant PostgreSQL schema from scratch or diagnosing sluggish Supabase/API response times, explore our [Full-Stack Engineering Services](/services) or [reach out via Contact](/contact) for a focused performance audit.`,
+  },
+];
+
 export const OLD_BLOG_SLUGS = [
   'creative-poster-brand-visuals',
   'social-media-promotional-banners',

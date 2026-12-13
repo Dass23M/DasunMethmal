@@ -13,8 +13,7 @@ const siteUrl =
 
 const siteName = 'Dasun Methmal';
 
-const siteTitle =
-  'Dasun Methmal | Full-Stack Developer, AI Engineer & UI/UX Designer (Sri Lanka)';
+const siteTitle = 'Dasun Methmal | Full-Stack, Next.js & AI Engineer';
 
 const siteDescription =
   'Dasun Methmal is a Sri Lanka-based Freelance Full-Stack Developer & Creative Software Engineer specializing in Next.js, TypeScript, Supabase, AI/ML Systems, and High-Performance Web Applications.';

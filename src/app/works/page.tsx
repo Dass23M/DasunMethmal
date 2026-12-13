@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import WorksArchiveClient from '@/components/sections/WorksArchiveClient';
@@ -7,7 +8,7 @@ import { getPublicProjects } from '@/lib/cms/queries';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Selected Works & Full-Stack Case Studies — Next.js, AI & SaaS Projects',
+  title: 'Full-Stack, Next.js & AI Case Studies',
   description:
     'Explore production web applications, AI/ML prediction platforms, healthcare systems, and digital products engineered by Dasun Methmal.',
   path: '/works',
@@ -44,6 +45,17 @@ export default async function WorksPage() {
             <br />
             Works
           </h1>
+          <p className="font-body text-sm sm:text-base text-zinc-400 max-w-2xl mt-6 leading-relaxed">
+            Production Next.js applications, AI/ML prediction engines, and custom digital platforms. Looking to build something similar? Review{' '}
+            <Link href="/services" className="text-[#9CFF00] underline decoration-[#9CFF00]/40 underline-offset-4 hover:decoration-[#9CFF00]">
+              services &amp; timelines
+            </Link>{' '}
+            or read our{' '}
+            <Link href="/blog" className="text-[#9CFF00] underline decoration-[#9CFF00]/40 underline-offset-4 hover:decoration-[#9CFF00]">
+              engineering journal
+            </Link>
+            .
+          </p>
         </section>
 
         <WorksArchiveClient projects={projects} />

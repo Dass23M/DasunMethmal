@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import About from '@/components/sections/About';
@@ -9,7 +10,7 @@ import Contact from '@/components/sections/Contact';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'About Dasun Methmal — Full-Stack & AI Software Engineer in Sri Lanka',
+  title: 'About Dasun Methmal — Software Engineer (LK)',
   description:
     'Learn about Dasun Methmal — Cardiff Metropolitan University Software Engineering graduate based in Colombo, Sri Lanka, building scalable Next.js, TypeScript, Supabase, and AI/ML web products.',
   path: '/about',
@@ -45,6 +46,17 @@ export default function AboutPage() {
             <br />
             &amp; Builder
           </h1>
+          <p className="font-body text-sm sm:text-base text-zinc-400 max-w-2xl mt-6 leading-relaxed">
+            Full-Stack Software Engineer &amp; AI Developer based in Colombo, Sri Lanka. View{' '}
+            <Link href="/works" className="text-[#9CFF00] underline decoration-[#9CFF00]/40 underline-offset-4 hover:decoration-[#9CFF00]">
+              selected works
+            </Link>{' '}
+            or explore{' '}
+            <Link href="/services" className="text-[#9CFF00] underline decoration-[#9CFF00]/40 underline-offset-4 hover:decoration-[#9CFF00]">
+              engineering services
+            </Link>
+            .
+          </p>
         </section>
 
         <About showMoreLink={false} />

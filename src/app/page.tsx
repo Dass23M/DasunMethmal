@@ -20,7 +20,7 @@ import {
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Dasun Methmal | Full-Stack Developer, AI Engineer & UI/UX Designer (Sri Lanka)',
+  title: 'Dasun Methmal | Full-Stack, Next.js & AI Engineer (Sri Lanka)',
   description:
     'Freelance Full-Stack Developer & Creative Software Engineer in Sri Lanka specializing in Next.js, TypeScript, Supabase, AI/ML Systems, and high-converting web applications.',
   path: '/',

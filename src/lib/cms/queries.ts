@@ -193,7 +193,8 @@ export async function getPublicBlogPosts(): Promise<BlogPostWithContent[]> {
         id: idx + 1,
         slug: row.slug,
         title: row.title,
-        category: 'engineering' as const,
+        seoTitle: staticMatch?.seoTitle,
+        category: staticMatch?.category || ('engineering' as const),
         description: row.description || '',
         content: row.content || staticMatch?.content || '',
         author: row.author || 'Dasun Methmal',
@@ -211,6 +212,8 @@ export async function getPublicBlogPosts(): Promise<BlogPostWithContent[]> {
         keywords:
           staticMatch?.keywords ||
           (Array.isArray(row.tools) ? row.tools : []),
+        keyTakeaways: staticMatch?.keyTakeaways,
+        faqs: staticMatch?.faqs,
       };
     });
   } catch {

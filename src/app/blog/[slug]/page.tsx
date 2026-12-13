@@ -8,8 +8,12 @@ import { getPublicBlogPosts } from '@/lib/cms/queries';
 import {
   buildBlogPostingJsonLd,
   buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildPageMetadata,
 } from '@/lib/seo';
+
+export const revalidate = 3600;
+export const dynamicParams = true;
 
 interface Props {
   params: { slug: string };
@@ -22,7 +26,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const posts = await getPublicBlogPosts();
   const post = posts.find((p) => p.slug === params.slug);
-  const title = post ? post.title : 'Engineering Blog';
+  const title = post ? post.seoTitle || post.title : 'Engineering Blog';
   const description = post
     ? post.description
     : 'Full-stack engineering, AI integration, and freelance development insights by Dasun Methmal.';
@@ -38,25 +42,167 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
-function parseContentBlocks(content: string) {
-  return content
-    .split(/\n\s*\n/)
-    .map((block) => block.trim())
-    .filter(Boolean)
-    .map((block) => {
-      if (block.startsWith('## ')) {
-        return { type: 'heading' as const, text: block.replace(/^##\s+/, '') };
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+type ContentBlock =
+  | { type: 'heading'; text: string; id: string }
+  | { type: 'subheading'; text: string }
+  | { type: 'code'; lang: string; code: string }
+  | { type: 'table'; headers: string[]; rows: string[][] }
+  | { type: 'list'; items: string[] }
+  | { type: 'paragraph'; text: string };
+
+function parseContentBlocks(content: string): ContentBlock[] {
+  const blocks: ContentBlock[] = [];
+  const lines = content.replace(/\r\n/g, '\n').split('\n');
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      i++;
+      continue;
+    }
+
+    // Fenced code block ```lang
+    if (trimmed.startsWith('```')) {
+      const lang = trimmed.slice(3).trim() || 'code';
+      const codeLines: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        codeLines.push(lines[i]);
+        i++;
       }
-      const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
-      const isList = lines.length > 1 && lines.every((l) => /^(-|\d+\.)\s+/.test(l));
-      if (isList) {
-        return {
-          type: 'list' as const,
-          items: lines.map((l) => l.replace(/^(-|\d+\.)\s+/, '')),
-        };
+      i++; // consume closing ```
+      blocks.push({ type: 'code', lang, code: codeLines.join('\n') });
+      continue;
+    }
+
+    // Heading ## / ###
+    if (trimmed.startsWith('## ')) {
+      const text = trimmed.replace(/^##\s+/, '');
+      blocks.push({ type: 'heading', text, id: slugifyHeading(text) });
+      i++;
+      continue;
+    }
+    if (trimmed.startsWith('### ')) {
+      blocks.push({ type: 'subheading', text: trimmed.replace(/^###\s+/, '') });
+      i++;
+      continue;
+    }
+
+    // Markdown table
+    if (trimmed.startsWith('|') && i + 1 < lines.length && lines[i + 1].trim().startsWith('|')) {
+      const parseRow = (rowLine: string) =>
+        rowLine
+          .trim()
+          .replace(/^\|/, '')
+          .replace(/\|$/, '')
+          .split('|')
+          .map((c) => c.trim());
+
+      const headers = parseRow(trimmed);
+      i += 2; // skip header & separator row
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        rows.push(parseRow(lines[i]));
+        i++;
       }
-      return { type: 'paragraph' as const, text: block };
-    });
+      blocks.push({ type: 'table', headers, rows });
+      continue;
+    }
+
+    // Bullet / numbered list
+    if (/^(-|\d+\.)\s+/.test(trimmed)) {
+      const items: string[] = [];
+      while (i < lines.length && /^(-|\d+\.)\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^(-|\d+\.)\s+/, ''));
+        i++;
+      }
+      blocks.push({ type: 'list', items });
+      continue;
+    }
+
+    // Paragraph (collect until blank line or structural block)
+    const paraLines: string[] = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() !== '' &&
+      !lines[i].trim().startsWith('```') &&
+      !lines[i].trim().startsWith('## ') &&
+      !lines[i].trim().startsWith('### ') &&
+      !lines[i].trim().startsWith('|') &&
+      !/^(-|\d+\.)\s+/.test(lines[i].trim())
+    ) {
+      paraLines.push(lines[i].trim());
+      i++;
+    }
+    if (paraLines.length > 0) {
+      blocks.push({ type: 'paragraph', text: paraLines.join(' ') });
+    }
+  }
+
+  return blocks;
+}
+
+function renderInlineMarkdown(text: string): React.ReactNode[] {
+  const tokenRe = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g;
+  const parts = text.split(tokenRe);
+  return parts.map((part, idx) => {
+    if (!part) return null;
+    if (part.startsWith('[') && part.includes('](') && part.endsWith(')')) {
+      const mid = part.indexOf('](');
+      const label = part.slice(1, mid);
+      const href = part.slice(mid + 2, -1);
+      if (href.startsWith('/')) {
+        return (
+          <Link
+            key={idx}
+            href={href}
+            className="text-[#9CFF00] underline decoration-[#9CFF00]/40 underline-offset-4 hover:decoration-[#9CFF00] transition-colors"
+          >
+            {label}
+          </Link>
+        );
+      }
+      return (
+        <a
+          key={idx}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#9CFF00] underline decoration-[#9CFF00]/40 underline-offset-4 hover:decoration-[#9CFF00] transition-colors"
+        >
+          {label}
+        </a>
+      );
+    }
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className="text-white font-semibold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code
+          key={idx}
+          className="font-mono text-[0.86em] text-[#9CFF00] bg-white/[0.06] border border-white/[0.08] px-1.5 py-0.5"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
 }
 
 export default async function BlogSinglePage({ params }: Props) {
@@ -70,6 +216,9 @@ export default async function BlogSinglePage({ params }: Props) {
   const relatedPosts = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
 
   const blocks = parseContentBlocks(post.content || '');
+  const headings = blocks.filter(
+    (b): b is Extract<ContentBlock, { type: 'heading' }> => b.type === 'heading'
+  );
   const wordCount = (post.content || post.description).split(/\s+/).filter(Boolean).length;
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -90,12 +239,17 @@ export default async function BlogSinglePage({ params }: Props) {
     wordCount,
   });
 
+  const schemas: Record<string, unknown>[] = [breadcrumbJsonLd, articleJsonLd];
+  if (post.faqs && post.faqs.length > 0) {
+    schemas.push(buildFaqJsonLd(post.faqs));
+  }
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([breadcrumbJsonLd, articleJsonLd]),
+          __html: JSON.stringify(schemas),
         }}
       />
       <Navbar />
@@ -144,6 +298,53 @@ export default async function BlogSinglePage({ params }: Props) {
             />
           </div>
 
+          {/* Key Takeaways + Table of Contents (Jump Links for SERP & AI Overviews) */}
+          {(post.keyTakeaways?.length || headings.length >= 3) && (
+            <div className="max-w-3xl mb-12 grid grid-cols-1 gap-6">
+              {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+                <div className="bg-[#111111] border border-[#9CFF00]/30 p-6 sm:p-7">
+                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#9CFF00] block mb-3">
+                    [KEY TAKEAWAYS]
+                  </span>
+                  <ul className="space-y-2.5">
+                    {post.keyTakeaways.map((point, idx) => (
+                      <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-zinc-200">
+                        <span className="text-[#9CFF00] font-mono mt-0.5">▪</span>
+                        <span>{renderInlineMarkdown(point)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {headings.length >= 3 && (
+                <nav
+                  aria-label="Table of contents"
+                  className="bg-[#0D0D0D] border border-white/[0.1] p-5 sm:p-6"
+                >
+                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-zinc-400 block mb-3">
+                    [IN THIS GUIDE]
+                  </span>
+                  <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+                    {headings.map((h, idx) => (
+                      <li key={h.id}>
+                        <a
+                          href={`#${h.id}`}
+                          className="group flex items-baseline gap-2.5 font-body text-sm text-zinc-300 hover:text-[#9CFF00] transition-colors"
+                        >
+                          <span className="font-mono text-[10px] text-zinc-500 group-hover:text-[#9CFF00]">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span>{h.text}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+            </div>
+          )}
+
           {/* Structured Article Body */}
           <div className="space-y-6 font-body text-base sm:text-lg text-zinc-300 leading-relaxed max-w-3xl">
             {blocks.length > 0 ? (
@@ -152,10 +353,71 @@ export default async function BlogSinglePage({ params }: Props) {
                   return (
                     <h2
                       key={i}
-                      className="font-display text-2xl sm:text-3xl text-white font-medium pt-4 tracking-tight"
+                      id={block.id}
+                      className="scroll-mt-28 font-display text-2xl sm:text-3xl text-white font-medium pt-6 tracking-tight"
                     >
                       {block.text}
                     </h2>
+                  );
+                }
+                if (block.type === 'subheading') {
+                  return (
+                    <h3
+                      key={i}
+                      className="font-display text-xl sm:text-2xl text-white font-medium pt-2 tracking-tight"
+                    >
+                      {block.text}
+                    </h3>
+                  );
+                }
+                if (block.type === 'code') {
+                  return (
+                    <div
+                      key={i}
+                      className="bg-[#0B0B0B] border border-white/[0.12] overflow-hidden my-2"
+                    >
+                      <div className="flex items-center justify-between px-4 py-2 border-b border-white/[0.08] bg-[#121212] font-mono text-[10px] tracking-[0.16em] uppercase text-zinc-400">
+                        <span className="text-[#9CFF00]">{block.lang}</span>
+                        <span>PRODUCTION PATTERN</span>
+                      </div>
+                      <pre className="p-4 sm:p-5 overflow-x-auto font-mono text-xs sm:text-sm leading-relaxed text-zinc-200">
+                        <code>{block.code}</code>
+                      </pre>
+                    </div>
+                  );
+                }
+                if (block.type === 'table') {
+                  return (
+                    <div
+                      key={i}
+                      className="overflow-x-auto border border-white/[0.12] bg-[#0D0D0D] my-2"
+                    >
+                      <table className="w-full text-left border-collapse text-sm">
+                        <thead>
+                          <tr className="border-b border-white/[0.12] bg-[#141414]">
+                            {block.headers.map((head, hi) => (
+                              <th
+                                key={hi}
+                                className="px-4 py-3 font-mono text-[11px] tracking-[0.12em] uppercase text-[#9CFF00] font-semibold"
+                              >
+                                {head}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/[0.08]">
+                          {block.rows.map((row, ri) => (
+                            <tr key={ri} className="hover:bg-white/[0.02]">
+                              {row.map((cell, ci) => (
+                                <td key={ci} className="px-4 py-3 text-zinc-300 align-top">
+                                  {renderInlineMarkdown(cell)}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   );
                 }
                 if (block.type === 'list') {
@@ -164,16 +426,43 @@ export default async function BlogSinglePage({ params }: Props) {
                       {block.items.map((item, j) => (
                         <li key={j} className="flex items-start gap-3 text-zinc-300">
                           <span className="text-[#9CFF00] font-mono mt-0.5">▪</span>
-                          <span>{item}</span>
+                          <span>{renderInlineMarkdown(item)}</span>
                         </li>
                       ))}
                     </ul>
                   );
                 }
-                return <p key={i}>{block.text}</p>;
+                return <p key={i}>{renderInlineMarkdown(block.text)}</p>;
               })
             ) : (
               <p>{post.description}</p>
+            )}
+
+            {/* Per-Post Frequently Asked Questions (Matches FAQPage JSON-LD) */}
+            {post.faqs && post.faqs.length > 0 && (
+              <section
+                aria-label="Frequently asked questions"
+                className="pt-8 mt-8 border-t border-dashed border-white/[0.15] space-y-5"
+              >
+                <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#9CFF00] block">
+                  [FREQUENTLY ASKED QUESTIONS]
+                </span>
+                <div className="space-y-4">
+                  {post.faqs.map((faq, fi) => (
+                    <div
+                      key={fi}
+                      className="bg-[#111111] border border-white/[0.1] p-5 sm:p-6 space-y-2"
+                    >
+                      <h3 className="font-display text-lg sm:text-xl text-white font-medium">
+                        {faq.question}
+                      </h3>
+                      <p className="font-body text-sm sm:text-base text-zinc-300 leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
             )}
 
             {/* Tech & Keywords Tags */}

@@ -7,7 +7,7 @@ import { getPublicBlogPosts } from '@/lib/cms/queries';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Engineering & Freelance Blog — Next.js, Supabase, AI & Web Security Guides',
+  title: 'Next.js, Supabase & AI Engineering Guides',
   description:
     'Practical software engineering guides, Next.js & Supabase architecture blueprints, Core Web Vitals optimization, OWASP security checklists, and hiring tips for founders.',
   path: '/blog',

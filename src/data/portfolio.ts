@@ -98,6 +98,22 @@ export const portfolioSingles: PortfolioSingle[] = [
             'Developed a full-stack AI-based healthcare platform for thyroid cancer risk prediction and patient management. Integrated a Random Forest model with SHAP-based explainability, providing transparent and interpretable predictions from clinical and diagnostic patient data.',
         description2:
             'The platform includes patient record management, progress tracking, and automated report generation. Built with React.js, Express.js, Flask, and MySQL to deliver a production-grade clinical decision support tool accessible to both healthcare professionals and non-technical users.',
+        myContributions: [
+            'Trained and evaluated a Random Forest diagnostic classifier with SHAP feature attribution for transparent risk scoring',
+            'Architected a decoupled Python Flask ML inference microservice communicating with an Express.js REST API',
+            'Designed a responsive React.js clinical interface with MySQL patient records and automated risk report summaries',
+        ],
+        keyFeatures: [
+            'Real-Time Thyroid Risk Prediction powered by scikit-learn Random Forest pipelines',
+            'SHAP Explainability Breakdown highlighting key clinical biomarkers behind each prediction',
+            'Structured Patient Management & Report History persisted in relational MySQL tables',
+        ],
+        highlights: [
+            { number: '01', title: 'Random Forest ML' },
+            { number: '02', title: 'SHAP Explainability' },
+            { number: '03', title: 'Flask Microservice' },
+            { number: '04', title: 'Clinical Reports' },
+        ],
     },
     {
         id: '2',
@@ -115,6 +131,22 @@ export const portfolioSingles: PortfolioSingle[] = [
             'Built an AI-powered web application that recommends personalized career paths to students based on academic performance, skills, and interests. The machine learning model is deployed through a Flask microservice, ensuring scalable and real-time predictions.',
         description2:
             'Implemented secure user authentication and user-based data tracking for personalized recommendations. Built with Next.js, Express.js, Flask, and MongoDB for a modern, responsive, and fast user experience across all devices.',
+        myContributions: [
+            'Engineered a Next.js full-stack web client paired with Express.js authentication and MongoDB profile storage',
+            'Built and deployed a Python Flask inference API serving real-time multi-factor career recommendations',
+            'Designed clean assessment flows transforming student academic scores and interests into ranked career tracks',
+        ],
+        keyFeatures: [
+            'Personalized Career Matching driven by multi-feature machine learning scoring',
+            'Authenticated Student Profiles tracking saved assessments and skill recommendations',
+            'Low-Latency Next.js UI deployed cleanly across desktop and mobile devices',
+        ],
+        highlights: [
+            { number: '01', title: 'Next.js Frontend' },
+            { number: '02', title: 'Flask ML API' },
+            { number: '03', title: 'MongoDB Profiles' },
+            { number: '04', title: 'Career Matching' },
+        ],
     },
     {
         id: '3',
@@ -132,6 +164,22 @@ export const portfolioSingles: PortfolioSingle[] = [
             'A full-stack community platform for reporting, searching, and reuniting lost items with their owners. Key features include JWT authentication, Cloudinary image storage, claims management system, admin dashboard, Nodemailer email alerts, and a fully mobile-responsive UI.',
         description2:
             'Built with Next.js, Express.js, MongoDB Atlas, and Node.js. Deployed on Vercel (frontend) and Railway (backend) for reliable, scalable production hosting. Designed for fast reporting and intuitive search so users can quickly post items or find matches.',
+        myContributions: [
+            'Designed and built the complete Next.js frontend and Express.js REST backend backed by MongoDB Atlas',
+            'Integrated JWT role-based authentication, Cloudinary media uploads, and automated Nodemailer verification alerts',
+            'Shipped a moderator admin dashboard with ownership claim review queues across Vercel and Railway',
+        ],
+        keyFeatures: [
+            'Fast Item Reporting & Search with category, location, and date filtering',
+            'Claim Verification Workflow connecting item finders and rightful owners safely',
+            'Automated Email Notifications and admin moderation controls',
+        ],
+        highlights: [
+            { number: '01', title: 'JWT Auth & RBAC' },
+            { number: '02', title: 'Cloudinary Media' },
+            { number: '03', title: 'Claim Workflows' },
+            { number: '04', title: 'Email Alerts' },
+        ],
     },
     {
         id: '4',
@@ -256,5 +304,21 @@ export const portfolioSingles: PortfolioSingle[] = [
             'Engineered a modern web platform integrating dynamic marketing landing pages with a real-time analytics dashboard to monitor conversion funnels, ad performance, and user engagement metrics.',
         description2:
             'Leveraged Next.js server components and chart visualization libraries to deliver sub-second page loads, automated lead tracking, and technical SEO optimization for maximum organic reach.',
+        myContributions: [
+            'Architected fast server-rendered SaaS landing pages paired with a real-time marketing analytics hub',
+            'Implemented interactive Chart.js conversion funnels, campaign attribution views, and automated lead capture',
+            'Configured semantic HTML structure, Core Web Vitals optimizations, and technical SEO metadata pipelines',
+        ],
+        keyFeatures: [
+            'Real-Time Conversion Analytics tracking funnel drop-offs, traffic sources, and ad ROI',
+            'High-Speed Next.js App Router Landing Engine tuned for sub-second First Contentful Paint',
+            'Automated Lead Routing & SEO Instrumentation built for organic customer acquisition',
+        ],
+        highlights: [
+            { number: '01', title: 'Conversion Funnels' },
+            { number: '02', title: 'Chart.js Telemetry' },
+            { number: '03', title: 'Technical SEO' },
+            { number: '04', title: 'Sub-Second SSR' },
+        ],
     },
 ];

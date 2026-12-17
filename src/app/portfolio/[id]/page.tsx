@@ -16,6 +16,9 @@ interface Props {
   params: { id: string };
 }
 
+export const revalidate = 3600;
+export const dynamicParams = true;
+
 export function generateStaticParams() {
   return portfolioSingles.map((p) => ({ id: p.id }));
 }
@@ -23,7 +26,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const projects = await getPublicProjectSingles();
   const project = projects.find((p) => p.id === params.id);
-  const title = project ? `${project.title} — Case Study` : 'Case Study';
+
+  // Keep total rendered title (with " | Dasun Methmal" = +16 chars) strictly <= 68 chars
+  let title = 'Case Study';
+  if (project) {
+    const withSuffix = `${project.title} — Case Study`;
+    if (withSuffix.length <= 52) {
+      title = withSuffix;
+    } else if (project.title.length <= 52) {
+      title = project.title;
+    } else {
+      title = `${project.title.slice(0, 49).trimEnd()}...`;
+    }
+  }
+
   const description = project
     ? project.subtitle || project.description1
     : 'Dasun Methmal Creative Engineer portfolio case study.';

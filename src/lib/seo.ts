@@ -141,7 +141,7 @@ export function buildProfessionalServiceJsonLd() {
       addressCountry: 'LK',
     },
     areaServed: ['Sri Lanka', 'United Kingdom', 'United Arab Emirates', 'Worldwide'],
-    provider: { '@id': `${SITE_URL}/#person` },
+    founder: { '@id': `${SITE_URL}/#person` },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Engineering & Digital Services',
@@ -151,6 +151,7 @@ export function buildProfessionalServiceJsonLd() {
           itemOffered: {
             '@type': 'Service',
             name: 'Full-Stack Web Application Development (Next.js, React, TypeScript, Supabase)',
+            provider: { '@id': `${SITE_URL}/#person` },
           },
         },
         {
@@ -158,6 +159,7 @@ export function buildProfessionalServiceJsonLd() {
           itemOffered: {
             '@type': 'Service',
             name: 'UI/UX Engineering & Editorial Design Systems',
+            provider: { '@id': `${SITE_URL}/#person` },
           },
         },
         {
@@ -165,6 +167,7 @@ export function buildProfessionalServiceJsonLd() {
           itemOffered: {
             '@type': 'Service',
             name: 'Applied AI & Machine Learning Integration (Python, Flask, APIs)',
+            provider: { '@id': `${SITE_URL}/#person` },
           },
         },
         {
@@ -172,6 +175,7 @@ export function buildProfessionalServiceJsonLd() {
           itemOffered: {
             '@type': 'Service',
             name: 'Technical SEO, Core Web Vitals & Digital Growth',
+            provider: { '@id': `${SITE_URL}/#person` },
           },
         },
       ],

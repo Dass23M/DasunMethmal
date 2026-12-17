@@ -10,10 +10,6 @@ export default function GithubSection() {
     setMounted(true);
   }, []);
 
-  if (!mounted) {
-    return <section className="w-full min-h-[340px] bg-[#080808]" />;
-  }
-
   return (
     <section
       id="github-section"
@@ -41,14 +37,20 @@ export default function GithubSection() {
           </a>
         </div>
 
-        <div className="w-full flex justify-center overflow-x-auto">
-          <GithubCalendar
-            username="Dass23M"
-            cellShape="rounded"
-            cellSize={13}
-            cellGap={3}
-            startsOnSunday={true}
-          />
+        <div className="w-full flex justify-center overflow-x-auto min-h-[160px]">
+          {mounted ? (
+            <GithubCalendar
+              username="Dass23M"
+              cellShape="rounded"
+              cellSize={13}
+              cellGap={3}
+              startsOnSunday={true}
+            />
+          ) : (
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500 self-center">
+              Loading live contribution graph from GitHub...
+            </p>
+          )}
         </div>
       </div>
     </section>

@@ -47,7 +47,7 @@ export default function AboutPage() {
             &amp; Builder
           </h1>
           <p className="font-body text-sm sm:text-base text-zinc-400 max-w-2xl mt-6 leading-relaxed">
-            Full-Stack Software Engineer &amp; AI Developer based in Colombo, Sri Lanka. View{' '}
+            Full-Stack Software Engineer &amp; AI Developer based in Colombo, Sri Lanka, holding a BSc (Hons) in Software Engineering from Cardiff Metropolitan University. Partnering with startups and global teams across Next.js, TypeScript, Supabase PostgreSQL, Python AI/ML microservices, and Technical SEO — view{' '}
             <Link href="/works" className="text-[#9CFF00] underline decoration-[#9CFF00]/40 underline-offset-4 hover:decoration-[#9CFF00]">
               selected works
             </Link>{' '}

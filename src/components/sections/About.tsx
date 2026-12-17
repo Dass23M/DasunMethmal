@@ -277,10 +277,11 @@ export default function About({
             <h2 className="about-statement-heading font-display font-normal text-[1.65rem] sm:text-4xl lg:text-[3.35rem] leading-[1.2] sm:leading-[1.14] tracking-[-0.03em] text-white will-change-transform">
               <span className="hidden sm:inline-block w-20 lg:w-28" aria-hidden="true" />
               {LEAD_PART_1.map((word, i) => (
-                <span key={`p1-${i}`}>
-                  <span className="about-flow-token inline-block will-change-transform">
-                    {word}
-                  </span>{' '}
+                <span
+                  key={`p1-${i}`}
+                  className="about-flow-token inline-block will-change-transform mr-[0.26em]"
+                >
+                  {word}
                 </span>
               ))}
               <span
@@ -292,11 +293,13 @@ export default function About({
                 <span>+</span>
               </span>{' '}
               {LEAD_PART_2.map((word, i) => (
-                <span key={`p2-${i}`}>
-                  <span className="about-flow-token inline-block will-change-transform">
-                    {word}
-                  </span>
-                  {i < LEAD_PART_2.length - 1 ? ' ' : ''}
+                <span
+                  key={`p2-${i}`}
+                  className={`about-flow-token inline-block will-change-transform${
+                    i < LEAD_PART_2.length - 1 ? ' mr-[0.26em]' : ''
+                  }`}
+                >
+                  {word}
                 </span>
               ))}
             </h2>

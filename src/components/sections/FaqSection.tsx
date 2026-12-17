@@ -57,11 +57,17 @@ export default function FaqSection() {
                     </span>
                   </button>
 
-                  {isOpen && (
-                    <p className="font-body text-sm sm:text-base text-zinc-400 leading-relaxed pt-4 pl-8 sm:pl-9 max-w-2xl">
-                      {item.answer}
-                    </p>
-                  )}
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="font-body text-sm sm:text-base text-zinc-400 leading-relaxed pt-4 pl-8 sm:pl-9 max-w-2xl">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               );
             })}

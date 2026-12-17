@@ -111,6 +111,7 @@ export async function POST(request: Request) {
   revalidatePath('/');
   revalidatePath('/works');
   revalidatePath(`/portfolio/${id}`);
+  revalidatePath('/sitemap.xml');
 
   return NextResponse.json({ ok: true, project: data });
 }
@@ -138,6 +139,7 @@ export async function DELETE(request: Request) {
   revalidatePath('/');
   revalidatePath('/works');
   revalidatePath(`/portfolio/${id}`);
+  revalidatePath('/sitemap.xml');
 
   return NextResponse.json({ ok: true });
 }

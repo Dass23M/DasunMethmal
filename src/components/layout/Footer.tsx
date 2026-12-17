@@ -231,7 +231,7 @@ export default function Footer() {
         onMouseLeave={() => marqueeTweenRef.current?.timeScale(1)}
       >
         <div ref={marqueeRef} className="inline-flex items-center whitespace-nowrap will-change-transform">
-          {Array.from({ length: 8 }).map((_, i) => (
+          {Array.from({ length: 4 }).map((_, i) => (
             <span
               key={i}
               className="inline-flex items-center gap-5 sm:gap-8 px-3 sm:px-6 font-display font-medium uppercase tracking-[-0.02em] text-2xl sm:text-5xl leading-none"
